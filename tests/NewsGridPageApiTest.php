@@ -46,7 +46,6 @@ class NewsGridPageApiTest extends SapphireTest
         // week-year), not PHP date(). Whether to change it to 'd MMM y' is an open release decision;
         // if it changes, this expectation changes with it.
         // Decided for 3.1.0: changed to 'd MMM y', so the expectation is now '2 Jan 2026' (was '2 1 2026').
-        //$this->assertSame('2 1 2026', $this->makeItem('2026-01-02')->formattedPublishDate());
         $this->assertSame('2 Jan 2026', $this->makeItem('2026-01-02')->formattedPublishDate());
     }
 

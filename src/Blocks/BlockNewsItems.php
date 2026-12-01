@@ -20,6 +20,7 @@ use SilverStripe\Forms\TextField;
  */
 class BlockNewsItems extends BlockContent
 {
+    # Kept: the block's old table name, for reference when migrating data from a site that used it
 //    private static $table_name = 'BlockNews';
 
     private static $icon = 'font-icon-globe';
@@ -27,7 +28,6 @@ class BlockNewsItems extends BlockContent
     # 'description' was renamed 'class_description' (issue #5): elemental 5.4 reads only the new name, and
     # uninherited, so the old one left this block type undescribed (blockbase 2, the only release this
     # block can run on, requires elemental ^5.4 || ^6, so nothing reads the old name any more).
-//    private static $description = 'Recent Newsitems';
     private static $class_description = 'Recent Newsitems';
 
     private static $has_heading = true;

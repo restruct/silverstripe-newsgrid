@@ -49,7 +49,6 @@ test('news items stay out of the site tree (https://github.com/restruct/silverst
     // did not apply to the tree the page edit screen loads (CMSPageEditController), so this page,
     // opened in the editor, listed the news items: admintweaks#105, fixed in admintweaks 4.4.2 (and
     // 3.23.2 for SS5), which composer.json now requires. Was fixme on ss6 until then.
-//    test.fixme(testInfo.project.name === 'ss6', 'admintweaks#62: SelectiveLumberjack never filters on Silverstripe 6');
     const section = await reseed(page, 'Section tree');
     await openInCms(page, section.id);
     const tree = page.locator('.cms-tree');

@@ -51,7 +51,6 @@ class PaginatedItemsFallback extends Extension
         $list = $listClass::create($items, $this->getOwner()->getRequest());
         # A large archive must not render hundreds of items on one page, so paginate by config. Read
         # from the section record's own class, so a NewsGridHolder subclass can set its own page length.
-//        $perPage = (int) NewsGridHolder::config()->get('items_per_page');
         $perPage = (int) $this->getOwner()->data()->config()->get('items_per_page');
         # 0 (or less) = no pagination: one page holding everything (a page length of 0 would break
         # the page count, hence at least 1)

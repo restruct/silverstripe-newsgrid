@@ -6,10 +6,9 @@ SilverStripe\Admin\LeftAndMain:
     - 'restruct/silverstripe-newsgrid:client/css/newsgridpages.css'
 
 Restruct\SilverStripe\NewsGrid\NewsGridHolder:
+# Kept: CustomLumberjack ships in src/Extensions as an opt-in alternative to SelectiveLumberjack (see CHANGELOG 3.0.0)
 #  extensions:
 #    - Restruct\SilverStripe\NewsGrid\Extensions\CustomLumberjack
-#    - Restruct\Silverstripe\GridFieldPages\GridFieldPageHolderExtension
-#  add_default_gridfield: true
   extensions:
     - Restruct\Silverstripe\AdminTweaks\Extensions\SelectiveLumberjack
   hide_from_cms_tree:
@@ -20,9 +19,6 @@ Restruct\SilverStripe\NewsGrid\NewsGridHolder:
 Restruct\SilverStripe\NewsGrid\NewsGridPage:
   extensions:
     - Restruct\SilverStripe\FeaturedImages\FeaturedImageExtension
-# The below are now optional and will be applied if their class exists:
-#    - Restruct\SilverStripe\SoftScheduler\EmbargoExpiryExtension
-#    - Restruct\Silverstripe\GridFieldPages\GridFieldPageExtension
 
 
 ---
@@ -34,6 +30,7 @@ Restruct\SilverStripe\NewsGrid\NewsGridHolder:
   extensions:
     - Restruct\SilverStripe\FilterableArchive\Extensions\HolderExtension
   pagination_control_tab: "Root.Filtering"
+  # Kept: an optional filterablearchive setting a project may switch on (field placement on the pagination tab)
   #pagination_insert_before: "SubPages"
   managed_object_class: Restruct\SilverStripe\NewsGrid\NewsGridPage
   managed_object_date_field: "Date"
@@ -49,6 +46,7 @@ Restruct\SilverStripe\NewsGrid\NewsGridPage:
   extensions:
     - Restruct\SilverStripe\FilterableArchive\Extensions\ItemExtension
 
+# Kept: opt-in, FilterableCategoryExtension ships in src/Extensions; apply it to relate categories back to news items
 #Restruct\SilverStripe\FilterableArchive\FilterableCategory:
 #  extensions:
 #    - Restruct\SilverStripe\NewsGrid\Extensions\FilterableCategoryExtension

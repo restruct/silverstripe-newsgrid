@@ -30,7 +30,6 @@ class NewsGridPage extends Page
 
     private static $show_in_sitetree = false;
 
-    //private static $allowed_children = "none";
 
     private static $cms_icon = 'restruct/silverstripe-newsgrid:client/images/newsholder.png';
 
@@ -44,17 +43,14 @@ class NewsGridPage extends Page
     private   static $searchable_fields = [
         'Title' => [ 'title' => 'Title' ],
         'Date'  => [ 'title' => 'Date' ],
-        //'LeadsID' => array('title' => 'Leads')
     ];
 
     public function formattedPublishDate()
     {
-        //return $this->obj('Date')->Format('Y-m-d');
         # 3.1.0: 'd M Y' rendered "2 1 2026". These are CLDR patterns, not PHP date(): M is the month
         # number and Y the week-year, which differs from the calendar year around 1 January.
         # 'd MMM y' is day, abbreviated month name and calendar year ("2 Jan 2026").
         # No locale is passed, so the month name follows i18n::get_locale() (nl_NL: "2 jan 2026").
-        //return $this->obj('Date')->Format('d M Y');
         return $this->obj('Date')->Format('d MMM y');
     }
 
@@ -83,7 +79,6 @@ class NewsGridPage extends Page
         /** @var FieldList $fields */
         $fields = parent::getCMSFields();
 
-//        $fields->insertBefore('Categories', CheckboxField::create('NoAutoImage', 'Do not auto-insert the page image into the content'));
         $fields->insertAfter('FeaturedImages',
             CheckboxField::create('NoAutoImage', _t('NewsGrid.NoAutoInsertImage', 'Do NOT auto-insert the page image into the content'))
         );
@@ -93,9 +88,6 @@ class NewsGridPage extends Page
         # its date archive is active, so on SS5 there was often none. Use whichever Date field is there
         # (filterablearchive's keeps its own form field), else add one, and place it directly before
         # Content (where filterablearchive puts it), so every combination shows it in the same place.
-//        $dateField = $fields->dataFieldByName('Date') ?: DateField::create('Date', $this->fieldLabel('Date'));
-//        $fields->removeByName('Date');
-//        $fields->insertBefore('Content', $dateField);
         # But a project extension (run inside parent::getCMSFields(), so before this) may have put the
         # Date somewhere else on purpose: only a field on Root.Main is moved. And without Content,
         # insertBefore() would append the field to the top level, outside the Root tabset.
@@ -119,8 +111,6 @@ class NewsGridPage extends Page
             $fields->insertAfter('Content', $schedulerField);
         }
 
-//        if($catsField = $fields->dataFieldByName('Categories')) $fields->insertBefore('Date', $catsField);
-//        if($tagsField = $fields->dataFieldByName('Tags')) $fields->insertBefore('Date', $tagsField);
 
 
         return $fields;
