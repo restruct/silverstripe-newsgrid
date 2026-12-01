@@ -155,7 +155,7 @@ Restruct\SilverStripe\NewsGrid\NewsGridPage:
 | `managed_object_date_field` | `NewsGridHolder` | not set (set to `Date` when filterablearchive is installed) | When set, the news items grid shows that field as a "Date" column. Without it the grid shows the title only. |
 | `hide_from_cms_tree` | `NewsGridHolder` | `[NewsGridPage]` | Page classes left out of the CMS site tree under a News section. |
 | `default_sort` | `NewsGridPage` | `Date DESC` | News items are listed newest first. |
-| `apply_sortable` | `NewsGridHolder` | `false` | **No effect with this module alone.** Only `micschk/silverstripe-gridfieldpages` reads it (its `GridFieldPageHolderExtension`, Silverstripe 4 only), which `_config/config.yml` leaves commented out. With that extension applied, `true` adds drag-and-drop ordering to its pages grid. |
+| `apply_sortable` | `NewsGridHolder` | `false` | **No effect with this module alone.** Only `micschk/silverstripe-gridfieldpages` reads it (its `GridFieldPageHolderExtension`, Silverstripe 4 only), which this module does not apply. With that extension applied, `true` adds drag-and-drop ordering to its pages grid. |
 | `items_per_page` | `NewsGridHolder` | `12` | News items per page on the News section page **without** filterablearchive (where it is installed, its per-section "items per page" setting applies instead). `0` lists every item on one page. The page links render from `templates/Includes/NewsGridPagination.ss` (same markup as filterablearchive's Bootstrap pagination). |
 
 The CMS stylesheet `client/css/newsgridpages.css` is added to every admin screen through
